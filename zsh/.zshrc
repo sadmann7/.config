@@ -129,6 +129,13 @@ alias gp="git push"
 alias gst="git status"
 alias gb="git branch"
 alias glog="git log --oneline --graph"
+gla() {
+  local r
+  for r in tablecn diceui wadsmith skateshop find-layer; do
+    echo "== $r"
+    git -C ~/code/$r pull --ff-only
+  done
+}
 
 # ============================================
 # Lazy-load tools
