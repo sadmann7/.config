@@ -162,3 +162,6 @@ export PATH="$JAVA_HOME/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:
 # Keep nvm's default node (added in ~/.zshenv) ahead of Homebrew's
 typeset -U path
 path=(${(M)path:#$NVM_DIR/versions/node/*/bin} ${path:#$NVM_DIR/versions/node/*/bin})
+
+# Homebrew's VS Code links its own `code` ahead of Cursor's on PATH.
+alias code=cursor
