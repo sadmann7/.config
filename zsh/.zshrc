@@ -130,11 +130,21 @@ alias gst="git status"
 alias gb="git branch"
 alias glog="git log --oneline --graph"
 gla() {
-  local r
-  for r in tablecn diceui wadsmith skateshop find-layer; do
-    echo "== $r"
-    git -C ~/code/$r pull --ff-only
+  local dir
+  local -a failed install
+  for dir in ~/code/*(/); do
+    # Linked worktrees have a .git file instead of a folder.
+    [[ -d $dir/.git && $(git -C $dir remote get-url origin 2>/dev/null) == *sadmann7/* ]] || continue
+    echo "== ${dir:t}"
+    git -C $dir pull --ff-only --no-stat || { failed+=("${dir:t}: pull"); continue }
+    if [[ -f $dir/pnpm-lock.yaml ]]; then install=(pnpm install --frozen-lockfile)
+    elif [[ -f $dir/bun.lock ]]; then install=(bun install --frozen-lockfile)
+    else continue
+    fi
+    (cd -q $dir && $install) || failed+=("${dir:t}: install")
   done
+  (( $#failed )) && print -l "" "Failed:" "  "$^failed
+  return 0
 }
 
 # ============================================
